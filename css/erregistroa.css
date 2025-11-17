@@ -1,0 +1,59 @@
+html,
+body {
+    height: 100%;
+}
+
+.login-card {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15),
+        0 4px 6px rgba(0, 0, 0, 0.10);
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.login-img {
+    background-image: url('../img/UgarteburuTorlojuak.png');
+    background-size: 50%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.login-card:hover {
+    transform: translateY(-5px);
+}
+
+.register-img {
+    background: url('../img/reloj_mecanismo.jpg') center/cover no-repeat;
+    min-height: 300px;
+}
+
+.btn-custom {
+    background-color: #212529;
+    color: white;
+    border-radius: 10px;
+    transition: all 0.3s;
+}
+
+.btn-custom:hover {
+    background-color: #444;
+    transform: scale(1.02);
+}
+
+.labelImg {
+    cursor: pointer;
+
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.labelImg:hover {
+    scale: calc(1.02);
+}
+
+.labelImg img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    transition: all 0.3s;
+}

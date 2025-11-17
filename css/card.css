@@ -1,0 +1,23 @@
+ .card-custom {
+     border: none;
+     border-radius: 15px;
+     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+     transition: transform 0.2s;
+     padding: 10px;
+ }
+
+ .card-custom:hover {
+     transform: scale(1.01)
+ }
+
+ .card-img-top {
+     border-top-left-radius: 15px;
+     border-top-right-radius: 15px;
+     height: 180px;
+     object-fit: cover;
+ }
+
+ .card-custom a{
+    text-decoration: none;
+    color: black;
+ }
