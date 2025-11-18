@@ -10,10 +10,10 @@ class Pieza
 
     public function __construct($id = null, $izena = null, $stocka = null, $prezioa = null, $argazkia = null)
     {
-        $this->id = $id;
-        $this->izena = $izena;
-        $this->stocka = $stocka;
-        $this->prezioa = $prezioa;
+        $this->id       = $id;
+        $this->izena    = $izena;
+        $this->stocka   = $stocka;
+        $this->prezioa  = $prezioa;
         $this->argazkia = $argazkia;
     }
     public function getId()
@@ -63,7 +63,7 @@ class Pieza
     public static function ikusiPiezak($conn)
     {
         $piezak = [];
-        $sql = "SELECT * FROM piezak";
+        $sql    = "SELECT * FROM piezak";
         $result = $conn->query($sql);
 
         if ($result && $result->num_rows > 0) {
@@ -104,12 +104,24 @@ class Pieza
         $result = $stmt->get_result();
 
         if ($result && $result->num_rows > 0) {
-            $row = $result->fetch_assoc();
+            $row     = $result->fetch_assoc();
             $prezioa = (float) $row["prezioa"];
         }
 
         return $prezioa * (int) $kantitatea;
     }
+    public static function identifikatuPieza($conn, $pieza): int
+    {
+        $stmt = $conn->prepare("SELECT id FROM piezak WHERE izena = ?");
+        $stmt->bind_param("s", $pieza);
+        $stmt->execute();
+        $result = $stmt->get_result();
 
+        if ($result && $result->num_rows > 0) {
+            $row     = $result->fetch_assoc();
+            $id = (int) $row["id"];
+        }
+
+        return $id;
+    }
 }
-?>

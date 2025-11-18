@@ -107,6 +107,19 @@ class Eskaera
         }
     }
 
+    public static function itzuliStockera($conn, $pieza_id, $pieza, $kantitatea)
+    {
+        $stmt = $conn->prepare("UPDATE piezak SET stocka = stocka + ? WHERE id = ?;");
+        $stmt->bind_param("ii", $kantitatea, $pieza_id);
+
+        if ($stmt->execute()) {
+            return true;
+        } else {
+            error_log("Errorea stocka gehitzean: " . $stmt->error);
+            return false;
+        }
+    }
+
     public static function ezabatu($conn, $id)
     {
         $stmt = $conn->prepare("DELETE FROM eskaerak WHERE id = ?");

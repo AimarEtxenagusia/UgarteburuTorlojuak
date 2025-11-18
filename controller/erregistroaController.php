@@ -7,6 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     $izena     = filter_input(INPUT_POST, "izena", FILTER_SANITIZE_STRING);
     $abizena   = filter_input(INPUT_POST, "abizena", FILTER_SANITIZE_STRING);
     $email     = filter_input(INPUT_POST, "emaila", FILTER_VALIDATE_EMAIL);
+    $argazkia     = filter_input(INPUT_POST, "argazkia", FILTER_SANITIZE_STRING);
     $pasahitza = $_POST["pass"];
     $rol = "bezeroa";
 

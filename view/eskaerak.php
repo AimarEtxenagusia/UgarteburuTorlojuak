@@ -56,7 +56,7 @@
                                     <td><?php echo htmlspecialchars($eskaera->prezioTotala) ?> €</td>
                                     <td>
                                         <?php if ($rola == 'admin'): ?>
-                                            <a href="../controller/eskaeraController.php?id=<?php echo htmlspecialchars($eskaera->id) ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Ziur zaude ezabatu nahi duzula?');"onclick="return confirm('Ziur zaude ezabatu nahi duzula?');">Ezabatu</a>
+                                            <a href="../controller/eskaeraController.php?id=<?php echo htmlspecialchars($eskaera->id) ?>&pieza=<?php echo htmlspecialchars($eskaera->pieza) ?>&kantitatea=<?php echo htmlspecialchars($eskaera->kantitatea) ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Ziur zaude ezabatu nahi duzula?');">Ezabatu</a>
                                         <?php endif; ?>
                                     </td>
                                 </tr>
