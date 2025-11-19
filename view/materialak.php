@@ -31,9 +31,15 @@
     <?php
         include '../navbar/navbar.php';
     ?>
+
+
     <div class="container py-5">
         <h1 class="text-center">Materialen Kudeaketa</h1>
-
+        <?php if (isset($_GET['error'])): ?>
+            <div class="alert alert-danger text-center">
+                <?php echo htmlspecialchars($_GET['error']); ?>
+            </div>
+        <?php endif; ?>
         <div class="table-container">
             <table class="table table-striped align-middle text-center">
                 <thead>

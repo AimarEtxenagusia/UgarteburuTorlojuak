@@ -16,11 +16,11 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     }
 
 } elseif ($_SERVER['REQUEST_METHOD'] === "GET") {
-    if ($rol !== "admin") {
+    if ($_SESSION["user_rol"] !== "admin") {
         http_response_code(403);
         exit("Ez daukazu baimenik");
     }
-    $id = filter_input(INPUT_POST, "delete_id", FILTER_SANITIZE_NUMBER_INT);
+    $id = filter_input(INPUT_GET, "id", FILTER_SANITIZE_NUMBER_INT);
 
     if (Erabiltzailea::ezabatu($conn, $id)) {
         header("Location: /UgarteburuTorlojuak/view/erabiltzaileak.php");
